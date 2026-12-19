@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sofiyan Khan — Computer Science Engineering student interested in AI automation, UI/UX, and digital products.">
+  <meta name="theme-color" content="#080b12">
+  <title>Sofiyan Khan | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root{--bg:#080b12;--panel:#101722;--text:#f5f7fb;--muted:#a7b0bf;--line:rgba(255,255,255,.09);--accent:#9b8cff;--cyan:#67d9e8;--max:1160px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:95px}
+    body{background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.7;overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;opacity:.19;background-image:radial-gradient(rgba(255,255,255,.16) .7px,transparent .7px);background-size:28px 28px}
+    a{color:inherit;text-decoration:none}.container{width:min(90%,var(--max));margin:auto}
+    .progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--cyan));z-index:100;box-shadow:0 0 15px #8d83ff}
+    .ambient{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(100px);opacity:.12;pointer-events:none;z-index:-1;animation:drift 16s ease-in-out infinite alternate}
+    .ambient.one{background:#7864ff;top:8%;right:-180px}.ambient.two{background:#2cc6d6;bottom:0;left:-220px;animation-delay:-7s}
+    @keyframes drift{to{transform:translate(70px,-45px) scale(1.15)}}
+    .topbar{position:fixed;inset:0 0 auto;z-index:50;background:rgba(8,11,18,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font:800 1.12rem "Manrope",sans-serif;letter-spacing:-.6px;white-space:nowrap}.brand span{color:var(--accent)}
+    .nav-links{display:flex;gap:22px;list-style:none}.nav-links a{color:var(--muted);font-size:.87rem;transition:color .2s}.nav-links a:hover,.nav-links a.active{color:white}
+    .menu-toggle{display:none;background:none;color:white;border:0;font-size:1.4rem;cursor:pointer}
+    .hero{min-height:100vh;display:grid;align-items:center;padding:125px 0 75px;overflow:hidden;background:radial-gradient(ellipse at 75% 35%,rgba(111,91,211,.2),transparent 34%),radial-gradient(ellipse at 12% 80%,rgba(51,160,180,.13),transparent 35%)}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:70px}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(155,140,255,.35);background:rgba(155,140,255,.08);color:#c8c0ff;padding:8px 15px;border-radius:99px;font-size:.82rem;margin-bottom:25px}
+    .eyebrow i{font-size:.55rem;color:var(--cyan);animation:pulse 1.8s infinite}
+    @keyframes pulse{50%{opacity:.35;transform:scale(.75)}}
+    h1,h2,h3{font-family:"Manrope",sans-serif;line-height:1.2}h1{font-size:clamp(3rem,6.5vw,5.5rem);letter-spacing:-3px}
+    .gradient{background:linear-gradient(100deg,#b7aaff,#75dce8);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-copy{color:var(--muted);max-width:650px;margin-top:24px;font-size:1.05rem}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 19px;border-radius:10px;font-weight:700;font-size:.9rem;transition:transform .25s,box-shadow .25s}
+    .btn:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(125,112,240,.25)}
+    .btn-primary{background:linear-gradient(110deg,#8875f5,#5d9ee8);color:white}.btn-ghost{border:1px solid var(--line);color:white;background:rgba(255,255,255,.025)}
+    .social-row{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:10px;margin-top:28px}
+    .social-icon{width:43px;height:43px;display:grid;place-items:center;border:1px solid var(--line);border-radius:13px;color:#d7dbea;background:rgba(255,255,255,.035);transition:.28s}
+    .social-icon:hover{color:white;border-color:var(--accent);background:rgba(155,140,255,.15);transform:translateY(-6px) rotate(-4deg);box-shadow:0 10px 25px #7864ff22}
+    .portrait-wrap{position:relative;justify-self:end;width:min(100%,390px);padding:15px;animation:portraitFloat 7s ease-in-out infinite}
+    .portrait-wrap::before{content:"";position:absolute;inset:3% -2% -2% 8%;border:1px solid rgba(155,140,255,.35);border-radius:46% 46% 30px 30px;transform:rotate(5deg);animation:orbit 12s ease-in-out infinite}
+    .portrait-wrap::after{content:"";position:absolute;inset:10% -8% -7% 8%;background:linear-gradient(140deg,rgba(155,140,255,.55),rgba(103,217,232,.2));filter:blur(48px);opacity:.55;z-index:-1}
+    .portrait-frame{position:relative;overflow:hidden;border-radius:46% 46% 26px 26px;border:1px solid rgba(255,255,255,.2);background:#151b2a;box-shadow:0 30px 90px rgba(0,0,0,.45)}
+    .portrait-frame img{display:block;width:100%;height:490px;object-fit:cover;object-position:center 20%;transition:transform .8s}
+    .portrait-wrap:hover .portrait-frame img{transform:scale(1.045)}
+    .portrait-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;background:linear-gradient(90deg,#151b2b,#111b26);font-weight:700;font-size:.9rem}
+    .portrait-caption span:last-child{color:var(--cyan);font-size:.76rem}
+    @keyframes portraitFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+    @keyframes orbit{50%{transform:rotate(-3deg) translateY(8px)}}
+    section{padding:95px 0}.section-kicker{color:var(--accent);text-transform:uppercase;letter-spacing:2px;font-size:.75rem;font-weight:700}
+    .section-title{font-size:clamp(2rem,4vw,3rem);letter-spacing:-1.5px;margin:8px 0 12px}
+    .section-intro{color:var(--muted);max-width:680px;margin-bottom:38px}
+    .panel{background:linear-gradient(145deg,var(--panel),#0d131d);border:1px solid var(--line);border-radius:18px;padding:30px}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.about-grid p,.card p,.timeline-item p{color:var(--muted)}
+    .quick-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .fact{padding:17px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+    .fact strong{display:block;color:white;font-size:.95rem}.fact span{color:var(--muted);font-size:.8rem}
+    .cards{display:grid;grid-template-columns:1fr;gap:16px}
+    .card{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--panel),#0e1621);border:1px solid var(--line);border-radius:16px;padding:25px;transition:transform .35s,border-color .35s,box-shadow .35s}
+    .card::before{content:"";position:absolute;top:0;left:-120%;width:70%;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);transition:left .7s}
+    .card:hover::before{left:130%}.card:hover{transform:translateY(-5px) scale(1.008);border-color:rgba(155,140,255,.55);box-shadow:0 18px 45px rgba(0,0,0,.25)}
+    .card h3{font-size:1.05rem;margin-bottom:8px}.card p{font-size:.9rem}.meta{color:#b8adff!important;font-size:.82rem!important;margin-top:10px;font-weight:700}
+    .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.skill-card h3{color:#d2cbff;margin-bottom:17px}
+    .tags{display:flex;flex-wrap:wrap;gap:9px}.tag{padding:7px 11px;background:#1b2636;border:1px solid rgba(255,255,255,.05);color:#d4dbea;border-radius:8px;font-size:.79rem;transition:.25s}
+    .tag:hover{background:rgba(155,140,255,.17);border-color:var(--accent);transform:translateY(-3px)}
+    .timeline{display:grid;gap:20px}.timeline-item{border-left:2px solid var(--accent);padding:4px 0 5px 22px}.timeline-item p{font-size:.9rem}
+    .certs{display:grid;grid-template-columns:1fr;gap:12px}.cert{padding:17px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:#dce2ee;font-size:.88rem;transition:.25s}
+    .cert:hover{transform:translateX(6px);border-color:rgba(155,140,255,.5)}
+    .contact-panel{text-align:center;padding:55px 28px;background:radial-gradient(circle at top right,rgba(103,217,232,.12),transparent 35%),linear-gradient(130deg,#191a35,#10202d);border:1px solid var(--line);border-radius:22px}
+    .contact-panel p{color:var(--muted);margin:14px auto 25px;max-width:580px}.contact-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+    footer{border-top:1px solid var(--line);padding:25px 0;text-align:center;color:var(--muted);font-size:.82rem}
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .cursor-glow{position:fixed;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(126,112,255,.09),transparent 68%);pointer-events:none;z-index:-1;transform:translate(-50%,-50%)}
+    @media(max-width:850px){.hero-grid{grid-template-columns:1fr .75fr;gap:30px}.nav-links{gap:13px}.portrait-frame img{height:410px}}
+    @media(max-width:700px){.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:75px;left:0;right:0;padding:22px 5%;background:#0d131d;border-bottom:1px solid var(--line);flex-direction:column;gap:16px}.nav-links.open{display:flex}
+      .hero-grid,.about-grid,.skills-grid{grid-template-columns:1fr}.hero{padding-top:115px}.portrait-wrap{justify-self:center;width:min(82%,330px);margin-top:18px}.portrait-frame img{height:390px}
+      h1{letter-spacing:-2px}section{padding:72px 0}.quick-facts{grid-template-columns:repeat(2,1fr)}.hero-copy{font-size:1rem}.brand{font-size:1rem}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+<div class="progress" id="progress"></div><div class="ambient one"></div><div class="ambient two"></div><div class="cursor-glow" id="cursorGlow"></div>
+<header class="topbar"><div class="container"><nav>
+  <a class="brand" href="#home">Sofiyan Khan <span>Portfolio.</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li><li><a href="#education">Education</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#contact">Contact</a></li>
+  </ul>
+</nav></div></header>
+<main>
+<section class="hero" id="home"><div class="container hero-grid">
+  <div class="hero-content">
+    <div class="eyebrow"><i class="fa-solid fa-circle"></i> Computer Science Engineering Student</div>
+    <h1>Hi, I'm<br><span class="gradient">Sofiyan Khan.</span></h1>
+    <p class="hero-copy">Computer Science Engineering student and tech entrepreneur interested in UI/UX design, AI automation, digital products, and emerging technologies. I enjoy turning practical ideas into useful, user-focused solutions.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="#projects">Explore My Work <i class="fa-solid fa-arrow-right"></i></a><a class="btn btn-ghost" href="#contact">Get in Touch</a></div>
+    <div class="social-row" aria-label="Social media links">
+      <a class="social-icon" href="https://www.linkedin.com/in/sofiyankhan1212/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a class="social-icon" href="https://github.com/sofiyankhan1212" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a class="social-icon" href="https://www.instagram.com/sofiyankhan1212/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a class="social-icon" href="https://t.me/sofiyankhan1212" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+      <a class="social-icon" href="https://broxer.com/@sofiyankhan1212" target="_blank" rel="noopener noreferrer" aria-label="Broxer" title="Broxer"><i class="fa-solid fa-briefcase"></i></a>
+      <a class="social-icon" href="https://www.facebook.com/sofiyankhan1212" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a class="social-icon" href="https://x.com/sofiyankhan1212" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+      <a class="social-icon" href="mailto:sofiyankhan664@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+    </div>
+  </div>
+  <div class="portrait-wrap"><div class="portrait-frame">
+    <img src="assets/sofiyan-profile.jpeg" alt="Portrait of Sofiyan Khan">
+    <div class="portrait-caption"><span>@sofiyankhan1212</span><span>Computer Science · AI</span></div>
+  </div></div>
+</div></section>
+<section id="about"><div class="container">
+  <div class="section-kicker">Introduction</div><h2 class="section-title">About <span class="gradient">Me</span></h2>
+  <p class="section-intro">A little about my background, interests, and what motivates me.</p>
+  <div class="about-grid"><div class="panel">
+    <p>I am a Computer Science Engineering student at JD College of Engineering &amp; Management, Nagpur, with a Diploma in Computer Science. My interests include UI/UX design, AI automation, generative AI, digital products, and technology-driven solutions.</p><br>
+    <p>I enjoy learning emerging technologies, collaborating with people, and transforming practical ideas into real-world projects. I bring a creative, problem-solving mindset and a willingness to keep learning.</p>
+  </div><div class="quick-facts">
+    <div class="fact"><strong>B.Tech CSE</strong><span>Expected graduation: 2027</span></div><div class="fact"><strong>7.3 / 10</strong><span>Current CGPA</span></div>
+    <div class="fact"><strong>Nagpur</strong><span>Maharashtra, India</span></div><div class="fact"><strong>UI/UX · AI</strong><span>Areas of interest</span></div>
+  </div></div>
+</div></section>
+<section id="education"><div class="container">
+  <div class="section-kicker">Academic Background</div><h2 class="section-title">My <span class="gradient">Education</span></h2>
+  <p class="section-intro">My academic journey in computer science and engineering.</p>
+  <div class="cards">
+    <article class="card"><h3>Bachelor of Technology (B.Tech) — Computer Science Engineering</h3><p>JD College of Engineering &amp; Management, Nagpur, Maharashtra</p><p class="meta">Expected Graduation: 2027 · CGPA: 7.3 / 10</p></article>
+    <article class="card"><h3>Diploma in Computer Science</h3><p>Shri Krushnaorao Pandav Polytechnic College, Nagpur, Maharashtra</p><p class="meta">June 2021 – July 2024 · 67.88%</p></article>
+    <article class="card"><h3>Higher Secondary Certificate (HSC)</h3><p>Arya Convent High School &amp; Junior College, Nagpur, Maharashtra</p><p class="meta">March 2021 · 68.17%</p></article>
+  </div>
+</div></section>
+<section id="skills"><div class="container">
+  <div class="section-kicker">What I Work With</div><h2 class="section-title">Technical <span class="gradient">Skills</span></h2><p class="section-intro">Tools, knowledge areas, and professional capabilities.</p>
+  <div class="skills-grid">
+    <div class="card skill-card"><h3>Design &amp; Product</h3><div class="tags"><span class="tag">UI/UX Design</span><span class="tag">User-Centered Design</span><span class="tag">Creative Thinking</span></div></div>
+    <div class="card skill-card"><h3>AI &amp; Emerging Technology</h3><div class="tags"><span class="tag">Generative AI Tools</span><span class="tag">Large Language Models (LLMs)</span><span class="tag">Prompt Engineering</span><span class="tag">AI Automation</span></div></div>
+    <div class="card skill-card"><h3>Technology</h3><div class="tags"><span class="tag">Python Fundamentals</span><span class="tag">Web Technologies</span><span class="tag">QR-Based Digital Menu &amp; Ordering</span></div></div>
+    <div class="card skill-card"><h3>Professional Skills</h3><div class="tags"><span class="tag">Creative Problem-Solving</span><span class="tag">Project Management</span><span class="tag">Adaptability</span><span class="tag">Working Effectively Under Pressure</span></div></div>
+  </div>
+</div></section>
+<section id="projects"><div class="container">
+  <div class="section-kicker">Selected Work</div><h2 class="section-title">Academic <span class="gradient">Projects</span></h2><p class="section-intro">Projects focused on practical applications of technology.</p>
+  <div class="cards">
+    <article class="card"><h3><i class="fa-solid fa-robot"></i> &nbsp;AI Assistant</h3><p>Created an AI-based assistant capable of responding to user queries and performing simple tasks. Focused on practical use of AI to make everyday interactions easier.</p><p class="meta">March 2025</p></article>
+    <article class="card"><h3><i class="fa-solid fa-qrcode"></i> &nbsp;Multi-Restaurant Online Ordering System</h3><p>Developed a platform concept for restaurants to manage menus and orders, while customers can browse menus and order using QR codes. Included an online payment option in the project concept.</p><p class="meta">June 2025</p></article>
+    <article class="card"><h3><i class="fa-solid fa-traffic-light"></i> &nbsp;Smart Traffic Management System</h3><p>Created an IoT-based system to monitor traffic flow in real time and support optimized traffic-signal timing, with the aim of helping reduce congestion.</p><p class="meta">July 2025</p></article>
+    <article class="card"><h3><i class="fa-solid fa-diagram-project"></i> &nbsp;AI Automation Workflow</h3><p>Exploring workflow automation with n8n, AI services, APIs, and webhooks to connect repetitive tasks into streamlined processes. Focused on practical automation and reducing manual effort.</p><p class="meta">AI Automation · Workflow Design</p></article>
+  </div>
+</div></section>
+<section id="experience"><div class="container">
+  <div class="section-kicker">Professional Journey</div><h2 class="section-title">Experience &amp; <span class="gradient">Leadership</span></h2><p class="section-intro">Internship, entrepreneurial work, and community involvement.</p>
+  <div class="panel timeline">
+    <div class="timeline-item"><h3>Founder — SetupMyMenu</h3><p>QR Code Digital Menu &amp; Online Ordering System · June 2025 – Present</p></div>
+    <div class="timeline-item"><h3>Python Intern — SSIT</h3><p>January 2023 – July 2023 · Completed a summer internship focused on Python and gained practical exposure to programming.</p></div>
+    <div class="timeline-item"><h3>Startup Committee Trainee — Schologamma Forum, JDCOEM</h3><p>February 2025 – Present</p></div>
+    <div class="timeline-item"><h3>UI/UX Member — Google Developer Group (GDG)</h3><p>Community involvement in UI/UX.</p></div>
+  </div>
+</div></section>
+<section id="certifications"><div class="container">
+  <div class="section-kicker">Continuous Learning</div><h2 class="section-title">Certifications &amp; <span class="gradient">Workshops</span></h2><p class="section-intro">Courses and learning experiences listed in my CV.</p>
+  <div class="certs">
+    <div class="cert">Introduction to Cybersecurity — Cisco Networking Academy</div><div class="cert">Deloitte Australia Cyber Job Simulation</div>
+    <div class="cert">Project Management — NPTEL</div><div class="cert">Introduction to Digital Transformation — Google Cloud</div>
+    <div class="cert">PostgreSQL Developer — Infosys Springboard</div><div class="cert">Machine Learning — Google for Developers / Columbia+</div><div class="cert">SEBI Investor Awareness Test — NISM</div>
+  </div>
+</div></section>
+<section id="interests"><div class="container">
+  <div class="section-kicker">Beyond the Classroom</div><h2 class="section-title">Leadership &amp; <span class="gradient">Interests</span></h2>
+  <div class="panel"><p style="color:var(--muted)">Interested in start-ups, emerging technologies, digital innovation, UI/UX, and turning practical ideas into real-world solutions.</p></div>
+</div></section>
+<section id="contact"><div class="container"><div class="contact-panel">
+  <div class="section-kicker">Contact</div><h2 class="section-title">Let's <span class="gradient">Connect</span></h2>
+  <p>Have an opportunity, collaboration, or an interesting idea? Feel free to reach out by email or connect through my social profiles.</p>
+  <div class="contact-actions">
+    <a class="btn btn-primary" href="mailto:sofiyankhan664@gmail.com"><i class="fa-regular fa-envelope"></i> sofiyankhan664@gmail.com</a>
+    <a class="btn btn-ghost" href="https://www.linkedin.com/in/sofiyankhan1212/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+    <a class="btn btn-ghost" href="https://github.com/sofiyankhan1212" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+  </div>
+  <div class="social-row" style="justify-content:center;margin-top:22px">
+    <a class="social-icon" href="https://www.instagram.com/sofiyankhan1212/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a class="social-icon" href="https://t.me/sofiyankhan1212" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+    <a class="social-icon" href="https://broxer.com/@sofiyankhan1212" target="_blank" rel="noopener noreferrer" aria-label="Broxer"><i class="fa-solid fa-briefcase"></i></a>
+    <a class="social-icon" href="https://www.facebook.com/sofiyankhan1212" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a class="social-icon" href="https://x.com/sofiyankhan1212" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+  </div>
+</div></div></section>
+</main>
+<footer><div class="container">© 2027 Sofiyan Khan. Designed with creativity and technology.</div></footer>
+<script>
+  const toggle=document.getElementById('menuToggle'),links=document.getElementById('navLinks');
+  toggle.addEventListener('click',()=>{const open=links.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.innerHTML=open?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>';});
+  document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.innerHTML='<i class="fa-solid fa-bars"></i>';}));
+  const progress=document.getElementById('progress');
+  window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?window.scrollY/max*100:0)+'%';},{passive:true});
+  const reveal=new IntersectionObserver((entries,obs)=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll('section .section-kicker,section .section-title,section .section-intro,section .panel,section .card,section .cert,section .contact-panel,.hero-content,.portrait-wrap').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%4)*75+'ms';reveal.observe(el);});
+  const sectionObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-35% 0px -55% 0px'});
+  document.querySelectorAll('main section[id]').forEach(s=>sectionObserver.observe(s));
+  const glow=document.getElementById('cursorGlow');window.addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';},{passive:true});
+  const cards=document.querySelectorAll('.card');cards.forEach(card=>{card.addEventListener('pointermove',e=>{if(innerWidth<800)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(900px) rotateX(${-y*2.5}deg) rotateY(${x*2.5}deg) translateY(-5px)`;});card.addEventListener('pointerleave',()=>card.style.transform='');});
+</script>
+</body></html>
